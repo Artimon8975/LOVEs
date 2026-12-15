@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(45deg, #ff181f, #fa3737, #ff3c56, #f76d6d);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 600px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  font-size: 1.6em;
+  margin: 0;
+  color: #333;
+}
+
+p {
+  font-size: 1em;
+  color: #444;
+}
+
+/* Фото + 3D-переворот */
+.photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.photo-box {
+  width: 90%;
+  height: 450px;
+  border-radius: 15px;
+  border: 2px dashed rgba(204, 9, 9, 0.8);
+  background: rgba(0, 0, 0, 0.3);
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.photo-box:hover {
+  transform: scale(1.03);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.photo-box.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flip-card-back {
+  background-color: #ffffff;
+  color: #b80404;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.flip-card-back p {
+  margin: 0;
+  font-size: 1.05em;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Текст внизу */
+.message {
+  margin: 25px 0;
+  font-size: 1em;
+  color: #333;
+  line-height: 1.5;
+  padding: 0 10px;
+}
+
+/* 🧸 Мишка */
+.bear {
+  width: 130px;
+  height: 130px;
+  margin: 20px auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  animation: bearFloat 3s ease-in-out infinite;
+}
+
+.bear img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bear.active {
+  animation: bearPop 0.8s ease;
+}
+
+@keyframes bearFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes bearPop {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.2) rotate(-8deg); }
+  60% { transform: scale(0.95) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 💖 Маленькие сердечки */
+.mini-heart {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Подвал */
+.footer {
+  font-size: 0.9em;
+  opacity: 0.8;
+  color: #c50303;
+  margin-top: 10px;
+}
+
+/* 📱 Мобильная адаптация */
+@media (max-width: 600px) {
+  h1 { font-size: 1.3em; }
+  p { font-size: 0.95em; }
+  .photo-box { height: 300px; }
+  .bear { width: 100px; height: 100px; }
+  .footer { font-size: 0.8em; }
+}
+/* ❄️ Падающие снежинки на фоне */
+.snowflakes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: rgba(255, 255, 255, 0.85);
+  user-select: none;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(360deg);
+  }
+}
+
+/* Чтобы карточка открытки всегда была над снежинками */
+.card {
+  position: relative;
+  z-index: 1;
+}

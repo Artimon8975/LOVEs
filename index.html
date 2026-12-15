@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Card</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="snowflakes" aria-hidden="true"></div>
+  <div class="card">
+    <h1>Открытка на Новый год для любимой </h1>
+    <p>Совместные моменты с тобой за этот год</p>
+
+    <div class="photos">
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto3.jpg" alt="Фото 1">
+          </div>
+          <div class="flip-card-back">
+            <p>Даже в самый пасмурный день рядом с тобой светлее и теплее на душе ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto4.jpg" alt="Фото 2">
+          </div>
+          <div class="flip-card-back">
+            <p>Зимой с тобой намного теплее и уютнее ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto7.jpg" alt="Фото 3">
+          </div>
+          <div class="flip-card-back">
+            <p>Твоя улыбка самое лучшее что есть в мире ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto8.jpg" alt="Фото 4">
+          </div>
+          <div class="flip-card-back">
+            <p>Самые счастливые моменты за два месяца отношений я люблю тебя ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto10.jpg" alt="Фото 5">
+          </div>
+          <div class="flip-card-back">
+            <p>Совместный просмотр фильмов с тобой очень комфортно и приятно ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto9.jpg" alt="Фото 6">
+          </div>
+          <div class="flip-card-back">
+            <p>Первый дождь в котором мы были вместе и промокли до нитки в красных кедах ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto6.jpg" alt="Фото 7">
+          </div>
+          <div class="flip-card-back">
+            <p>Как бы плохо тебе не было я всегда буду рядом  ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-box" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="img/foto5.jpg" alt="Фото 8">
+          </div>
+          <div class="flip-card-back">
+            <p>Хочу остаться в тех самых моментах только с тобой❤️</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="message">
+      <p>
+        С наступающим новым годом, моя любимая! Пусть этот год принесет нам еще больше радости, любви и незабываемых моментов вместе. Ты делаешь мою жизнь ярче и счастливее каждый день.Этот год я хочу провести с тобой, наслаждаясь каждым мгновением и создавая новые воспоминания. Пусть все твои мечты сбудутся, а мы будем рядом друг с другом, поддерживая и любя друг друга.
+
+        <b>Я ЛЮБЛЮ ТЕБЯ❤️💕</b>
+      </p>
+    </div>
+
+    <div class="bear" onclick="animateBear(this)">
+      <img src="img/foto11.png" alt="Мишка с сердцем">
+    </div>
+
+    <div class="footer">Нажми на мишку)</div>
+  </div>
+
+  <script>
+    function animateBear(el) {
+      el.classList.add('active');
+      setTimeout(() => el.classList.remove('active'), 1000);
+
+      // создаём маленькие сердечки при клике ❤️
+      for (let i = 0; i < 5; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'mini-heart';
+        heart.textContent = '💖';
+        document.body.appendChild(heart);
+
+        const x = el.getBoundingClientRect().left + el.offsetWidth / 2;
+        const y = el.getBoundingClientRect().top + el.offsetHeight / 2;
+
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+
+        const moveX = (Math.random() - 0.5) * 200;
+        const moveY = Math.random() * -200 - 100;
+        heart.animate([
+          { transform: 'translate(0, 0)', opacity: 1 },
+          { transform: `translate(${moveX}px, ${moveY}px)`, opacity: 0 }
+        ], {
+          duration: 1500 + Math.random() * 500,
+          easing: 'ease-out'
+        });
+
+        setTimeout(() => heart.remove(), 1800);
+      }
+    }
+    (function createSnowflakes() {
+  const container = document.querySelector('.snowflakes');
+  if (!container) return;
+
+  const symbols = ['❄', '❅', '❆', '•'];
+  const count = window.innerWidth < 600 ? 22 : 38;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.textContent = symbols[i % symbols.length];
+
+    const size = 10 + Math.random() * 140;
+    const left = Math.random() * 500;
+    const duration = 7 + Math.random() * 10;
+    const delay = -(Math.random() * duration);
+    const drift = (Math.random() - 0.5) * 120;
+
+    flake.style.fontSize = `${size}px`;
+    flake.style.left = `${left}%`;
+    flake.style.opacity = `${0.45 + Math.random() * 0.5}`;
+    flake.style.animationDuration = `${duration}s`;
+    flake.style.animationDelay = `${delay}s`;
+    flake.style.setProperty('--drift', `${drift}px`);
+
+    container.appendChild(flake);
+  }
+})();
+  </script>
+  
+</body>
+</html>
